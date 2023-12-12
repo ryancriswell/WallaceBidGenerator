@@ -1,64 +1,120 @@
-import { TextField } from "@mui/material";
 /**
  * Contains conditional rendering logic for rendering
  * the input boxes depending on which button was last clicked
- * 
+ *
  * TODO: Need to set up label, input box pairs so we can auto fill the inputs with the current
- * data and it allows for user to input new data and hit submit to update values. 
+ * data and it allows for user to input new data and hit submit to update values.
  */
-export default function MaterialCosts(props){
-    function makeInput(labelName){
-        return (
-            <div>
-                <label className="MaterialCosts_labels">
-                    {labelName}
-                </label>
-                <TextField id="outlined-basic" 
-                    label={labelName} 
-                    variant="outlined" 
-                    className="MaterialCosts_inputs"
-                    type="number"
-                    name={labelName}
-                />
-            </div>
-        );
-    }
 
-    let key = "Key"
-    return (
-        <form>
-            <h1>Material Costs</h1>
-            {makeInput("Gravel/Punch Pads")}
-            <h3>Posts:</h3>
-            {makeInput("6x6x16")}
-            {makeInput("6x6x18")}
-            {makeInput("6x6x20")}
-            {makeInput("6x6x22")}
-            {makeInput("6x6x24")}
-            {makeInput("6x8x20")}
-            {makeInput("6x8x22")}
-            {makeInput("6x8x24")}
-            {makeInput("2x6 (10-16) per LF cost")}
-            {makeInput("2x6x20 per LF cost")}
-            {makeInput("2x4 (10-16) per LF cost")}
-            {makeInput("Edge Purlins: 2x12")}
-            {makeInput("Overhead Door Framing: 2x8")}
-            {makeInput("Pressure Treat Plate")}
-            {makeInput("Soffit per LF (w/ paint & caulk")}
-            {makeInput("Field Metal (wall/roof")}
-            {makeInput("Ridge Trim")}
-            {makeInput("Bottom Eve Trim")}
-            {makeInput("Top Eve Trim")}
-            {makeInput("Gable Trim")}
-            {makeInput("Door Jamb Trim")}
-            {makeInput("Outer Corner Trim")}
-            {makeInput("R7 Insulated Blanket")}
-            {makeInput("Man Door Cost")}
-            {makeInput("Window Cost 4x3")}
-            {makeInput("Concrete (polished)")}
-            {makeInput("Concrete (broom)")}
-            {makeInput("Labor Rate (per person per day)")}
-            <button>Submit</button>
-        </form>
-    );
+import { TextField, Button, Grid, Typography, Box } from '@mui/material';
+
+export default function MaterialCosts(props) {
+  const makeInput = (labelName) => (
+    <Grid item xs={12} sm={6} md={4} lg={3} key={labelName}>
+      <TextField
+        fullWidth
+        label={labelName}
+        variant='outlined'
+        type='number'
+        name={labelName}
+        sx={{ mb: 2 }}
+      />
+    </Grid>
+  );
+
+  const foundationLabels = [
+    'Gravel/Punch Pads',
+    'Concrete (polished)',
+    'Concrete (broom)',
+  ];
+
+  const framingLabels = [
+    '6x6x16',
+    '6x6x18',
+    '6x6x20',
+    '6x6x22',
+    '6x6x24',
+    '6x8x20',
+    '6x8x22',
+    '6x8x24',
+    '2x6 (10-16) per LF cost',
+    '2x6x20 per LF cost',
+    '2x4 (10-16) per LF cost',
+    'Edge Purlins: 2x12',
+    'Overhead Door Framing: 2x8',
+    'Pressure Treat Plate',
+  ];
+
+  const exteriorLabels = [
+    'Field Metal (wall/roof)',
+    'Ridge Trim',
+    'Bottom Eve Trim',
+    'Top Eve Trim',
+    'Gable Trim',
+    'Door Jamb Trim',
+    'Outer Corner Trim',
+    'Man Door Cost',
+    'Window Cost 4x3',
+  ];
+
+  const insulationLabels = ['R7 Insulated Blanket'];
+
+  const laborLabels = ['Labor Rate (per person per day)'];
+
+  return (
+    <Box component='form' sx={{ p: 3 }}>
+      <Typography variant='h4' gutterBottom>
+        Material Costs
+      </Typography>
+
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant='h6' gutterBottom>
+            Foundation
+          </Typography>
+        </Grid>
+        {foundationLabels.map((label) => makeInput(label))}
+      </Grid>
+
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant='h6' gutterBottom>
+            Framing
+          </Typography>
+        </Grid>
+        {framingLabels.map((label) => makeInput(label))}
+      </Grid>
+
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant='h6' gutterBottom>
+            Exterior
+          </Typography>
+        </Grid>
+        {exteriorLabels.map((label) => makeInput(label))}
+      </Grid>
+
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant='h6' gutterBottom>
+            Insulation
+          </Typography>
+        </Grid>
+        {insulationLabels.map((label) => makeInput(label))}
+      </Grid>
+
+      <Grid container spacing={3} sx={{ mb: 3 }}>
+        <Grid item xs={12}>
+          <Typography variant='h6' gutterBottom>
+            Labor
+          </Typography>
+        </Grid>
+        {laborLabels.map((label) => makeInput(label))}
+      </Grid>
+
+      <Button variant='contained' color='primary'>
+        Submit
+      </Button>
+    </Box>
+  );
 }

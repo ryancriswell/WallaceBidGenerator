@@ -1,22 +1,23 @@
+import React from 'react';
+import Button from '@mui/material/Button';
 
-export default function BidFieldsNavigator(props){
-    
-    function createNavigatorButtons(){
-        let buttons=[]
-        for (let i=0; i<props.bid.length; i++){
-            buttons.push(
-                <button 
-                    key={i} 
-                    onClick={props.onClick}
-                    className="bid-fields"
-                > {props.getButtonText(i)} </button>
-            )
-        }
-        return buttons
-    }
-    return(
-        <div id="bidFieldsNavigator_button-container">
-            {createNavigatorButtons()}            
-        </div>
-    )
+export default function BidFieldsNavigator(props) {
+  const createNavigatorButtons = () => {
+    return props.bid.map((item, index) => (
+      <Button
+        key={index}
+        variant='contained'
+        onClick={() => props.onClick(index)}
+        className='bid-fields' // You can replace this class with custom styles
+      >
+        {props.getButtonText(index)}
+      </Button>
+    ));
+  };
+
+  return (
+    <div style={{ display: 'flex', gap: '10px' }}>
+      {createNavigatorButtons()}
+    </div>
+  );
 }
