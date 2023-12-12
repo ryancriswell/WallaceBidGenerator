@@ -1,5 +1,4 @@
-import {useState} from "react"
-
+import { TextField } from "@mui/material";
 /**
  * Contains conditional rendering logic for rendering
  * the input boxes depending on which button was last clicked
@@ -14,10 +13,13 @@ export default function MaterialCosts(props){
                 <label className="MaterialCosts_labels">
                     {labelName}
                 </label>
-                <input className="MaterialCosts_inputs"
+                <TextField id="outlined-basic" 
+                    label={labelName} 
+                    variant="outlined" 
+                    className="MaterialCosts_inputs"
                     type="number"
-                    step="0.01"
-                    name={labelName} />
+                    name={labelName}
+                />
             </div>
         );
     }
