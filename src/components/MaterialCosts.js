@@ -1,14 +1,9 @@
-/**
- * Contains conditional rendering logic for rendering
- * the input boxes depending on which button was last clicked
- *
- * TODO: Need to set up label, input box pairs so we can auto fill the inputs with the current
- * data and it allows for user to input new data and hit submit to update values.
- */
-
+import React, { useState } from 'react';
 import { TextField, Button, Grid, Typography, Box } from '@mui/material';
 
 export default function MaterialCosts(props) {
+  const [formValues, setFormValues] = useState({});
+
   const makeInput = (labelName) => (
     <Grid item xs={12} sm={6} md={4} lg={3} key={labelName}>
       <TextField
@@ -17,6 +12,8 @@ export default function MaterialCosts(props) {
         variant='outlined'
         type='number'
         name={labelName}
+        value={formValues[labelName] || ''}
+        onChange={(e) => handleInputChange(labelName, e.target.value)}
         sx={{ mb: 2 }}
       />
     </Grid>
@@ -61,8 +58,17 @@ export default function MaterialCosts(props) {
 
   const laborLabels = ['Labor Rate (per person per day)'];
 
+  const handleInputChange = (labelName, value) => {
+    setFormValues({ ...formValues, [labelName]: value });
+  };
+
+  const handleSubmit = () => {
+    // Do something with formValues on submission
+    console.log(formValues);
+  };
+
   return (
-    <Box component='form' sx={{ p: 3 }}>
+    <Box component='form' sx={{ p: 3 }} onSubmit={handleSubmit}>
       <Typography variant='h4' gutterBottom>
         Material Costs
       </Typography>
@@ -112,7 +118,7 @@ export default function MaterialCosts(props) {
         {laborLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Button variant='contained' color='primary'>
+      <Button type='submit' variant='contained' color='primary'>
         Submit
       </Button>
     </Box>
