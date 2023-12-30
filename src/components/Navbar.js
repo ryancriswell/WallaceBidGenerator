@@ -12,7 +12,7 @@ export default function Navbar() {
       buttons.push(
         <div>
           <Link to={url === '/home' ? '' : url}>
-            <button key={i} className='Navbar_button'>
+            <button key={i} style={{ marginLeft: '10px' }}>
               {bodyText[i]}
             </button>
           </Link>
@@ -22,7 +22,13 @@ export default function Navbar() {
     return buttons;
   }
   return (
-    <div id='Navbar_button-container'>
+    <div
+      style={{
+        display: 'flex',
+        marginLeft: 'auto',
+        justifyContent: 'flex-end',
+      }}
+    >
       {buttonMaker([
         'Home',
         'Material Costs',

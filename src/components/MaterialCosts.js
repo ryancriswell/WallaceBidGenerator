@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { TextField, Button, Grid, Typography, Box } from '@mui/material';
+import {
+  TextField,
+  Button,
+  Grid,
+  Typography,
+  Box,
+  Snackbar,
+  Alert,
+} from '@mui/material';
 import { uploadData, downloadData } from 'aws-amplify/storage';
 
 export default function MaterialCosts(props) {
+  const [open, setOpen] = useState(false);
+  const [uploadSuccessful, setUploadSuccessful] = useState(false);
   const [formValues, setFormValues] = useState({});
 
   const makeInput = (labelName) => (
@@ -64,6 +74,7 @@ export default function MaterialCosts(props) {
     setFormValues({ ...formValues, [labelName]: value });
   };
 
+  // Save material costs in s3
   const handleSubmit = async () => {
     try {
       const result = await uploadData({
@@ -82,9 +93,12 @@ export default function MaterialCosts(props) {
         },
       }).result;
       console.log('Key from Response: ', result.key);
+      setUploadSuccessful(true);
     } catch (error) {
       console.error('Error : ', error);
+      setUploadSuccessful(false);
     }
+    setOpen(true); // show success or failure message
   };
 
   // Get current material_costs from s3 and set initial state on component mount
@@ -103,6 +117,15 @@ export default function MaterialCosts(props) {
 
     fetchData();
   }, []);
+
+  // close the snackbar / success alert
+  const handleClose = (event, reason) => {
+    if (reason !== 'clickaway') {
+      return;
+    }
+
+    setOpen(false);
+  };
 
   return (
     <Box component='form' sx={{ p: 3 }} onSubmit={handleSubmit}>
@@ -156,13 +179,28 @@ export default function MaterialCosts(props) {
       </Grid>
 
       <Button
-        type='submit'
+        type='button'
         variant='contained'
         color='primary'
         onClick={handleSubmit}
       >
         Submit
       </Button>
+      <Snackbar open={open} autoHideDuration={600} onClose={handleClose}>
+        {uploadSuccessful ? (
+          <Alert
+            onClose={handleClose}
+            severity='success'
+            sx={{ width: '100%' }}
+          >
+            Material costs saved.
+          </Alert>
+        ) : (
+          <Alert onClose={handleClose} severity='error' sx={{ width: '100%' }}>
+            Something went wrong, please try again.
+          </Alert>
+        )}
+      </Snackbar>
     </Box>
   );
 }
