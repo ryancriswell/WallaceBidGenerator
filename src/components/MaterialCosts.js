@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TextField, Button, Grid, Typography, Box } from '@mui/material';
+import { uploadData, downloadData } from 'aws-amplify/storage';
 
 export default function MaterialCosts(props) {
   const [formValues, setFormValues] = useState({});
@@ -10,6 +11,7 @@ export default function MaterialCosts(props) {
         fullWidth
         label={labelName}
         variant='outlined'
+        required={true}
         type='number'
         name={labelName}
         value={formValues[labelName] || ''}
@@ -62,10 +64,45 @@ export default function MaterialCosts(props) {
     setFormValues({ ...formValues, [labelName]: value });
   };
 
-  const handleSubmit = () => {
-    // Do something with formValues on submission
-    console.log(formValues);
+  const handleSubmit = async () => {
+    try {
+      const result = await uploadData({
+        key: 'material_costs',
+        data: JSON.stringify(formValues),
+        options: {
+          onProgress: ({ transferredBytes, totalBytes }) => {
+            if (totalBytes) {
+              console.log(
+                `Upload progress ${
+                  Math.round(transferredBytes / totalBytes) * 100
+                } %`
+              );
+            }
+          },
+        },
+      }).result;
+      console.log('Key from Response: ', result.key);
+    } catch (error) {
+      console.error('Error : ', error);
+    }
   };
+
+  // Get current material_costs from s3 and set initial state on component mount
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const downloadResult = await downloadData({ key: 'material_costs' })
+          .result;
+        const text = await downloadResult.body.text();
+        const jsonResult = JSON.parse(text);
+        setFormValues(jsonResult);
+      } catch (error) {
+        console.error('Error : ', error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Box component='form' sx={{ p: 3 }} onSubmit={handleSubmit}>
@@ -118,7 +155,12 @@ export default function MaterialCosts(props) {
         {laborLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Button type='submit' variant='contained' color='primary'>
+      <Button
+        type='submit'
+        variant='contained'
+        color='primary'
+        onClick={handleSubmit}
+      >
         Submit
       </Button>
     </Box>
