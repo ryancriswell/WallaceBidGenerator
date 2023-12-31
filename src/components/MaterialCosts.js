@@ -25,7 +25,15 @@ export default function MaterialCosts(props) {
         type='number'
         name={labelName}
         value={formValues[labelName] || ''}
-        onChange={(e) => handleInputChange(labelName, e.target.value)}
+        inputProps={{
+          step: '0.01', // Set the step to 0.01 to allow only up to 2 numbers past the decimal point
+        }}
+        onChange={(e) => {
+          handleInputChange(labelName, e.target.value);
+        }}
+        onBlur={(e) => {
+          handleBlur(labelName, e.target.value);
+        }}
         sx={{ mb: 2 }}
       />
     </Grid>
@@ -52,6 +60,7 @@ export default function MaterialCosts(props) {
     'Edge Purlins: 2x12',
     'Overhead Door Framing: 2x8',
     'Pressure Treat Plate',
+    'Soffit per LF (w/paint & caulk)',
   ];
 
   const exteriorLabels = [
@@ -74,23 +83,20 @@ export default function MaterialCosts(props) {
     setFormValues({ ...formValues, [labelName]: value });
   };
 
+  // Append .00 decimal to represent currency format
+  const handleBlur = (labelName, value) => {
+    if (!isNaN(value)) {
+      const formattedValue = parseFloat(value).toFixed(2);
+      setFormValues({ ...formValues, [labelName]: formattedValue });
+    }
+  };
+
   // Save material costs in s3
   const handleSubmit = async () => {
     try {
       const result = await uploadData({
         key: 'material_costs',
         data: JSON.stringify(formValues),
-        options: {
-          onProgress: ({ transferredBytes, totalBytes }) => {
-            if (totalBytes) {
-              console.log(
-                `Upload progress ${
-                  Math.round(transferredBytes / totalBytes) * 100
-                } %`
-              );
-            }
-          },
-        },
       }).result;
       console.log('Key from Response: ', result.key);
       setUploadSuccessful(true);
