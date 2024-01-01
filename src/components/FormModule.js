@@ -1,15 +1,18 @@
 import React from 'react';
 import { TextField, Button, Grid } from '@mui/material';
+import useBid from '../states/useBid';
+import calculateBid from '../lambda/calculateBid';
 
 export default function FormModule(props) {
+  const { bid, setBid } = useBid();
   const getIndexOfLastClicked = () => {
-    return props.bid.findIndex(
+    return bid.findIndex(
       (item) => Object.keys(item)[0] === props.lastClicked.trim()
     );
   };
 
   const handleChange = (event) => {
-    const updatedBid = props.bid.map((obj) => {
+    const updatedBid = bid.map((obj) => {
       if (Object.keys(obj)[0] === props.lastClicked.trim()) {
         const updatedFields = obj[props.lastClicked.trim()].map((x) => {
           return x.name === event.target.name
@@ -21,7 +24,7 @@ export default function FormModule(props) {
       return obj;
     });
 
-    props.setBid(updatedBid);
+    setBid(updatedBid);
   };
 
   const fieldMaker = () => {
@@ -29,7 +32,7 @@ export default function FormModule(props) {
 
     if (indexOfLastClicked === -1) return null;
 
-    const allFields = Object.values(props.bid[indexOfLastClicked])[0];
+    const allFields = Object.values(bid[indexOfLastClicked])[0];
 
     return allFields.map((currentField, index) => (
       <Grid key={index} item xs={12}>
@@ -45,12 +48,23 @@ export default function FormModule(props) {
     ));
   };
 
+  const handleSubmit = async () => {
+    const response = await calculateBid(bid);
+    // console.log(response);
+    return response;
+  };
+
   return (
     <form>
       <Grid container spacing={2}>
         {fieldMaker()}
       </Grid>
-      <Button variant='contained' color='primary'>
+      <Button
+        type='button'
+        onClick={handleSubmit}
+        variant='contained'
+        color='primary'
+      >
         Submit
       </Button>
     </form>

@@ -18,6 +18,15 @@ const config = {
       region: 'us-west-2', // Replace with your AWS region
     },
   },
+  API: {
+    REST: {
+      calculateBid: {
+        endpoint:
+          'https://i6xh984ymi.execute-api.us-west-2.amazonaws.com/staging', // Replace with your API endpoint
+        region: 'us-west-2',
+      },
+    },
+  },
 };
 
 export default config;

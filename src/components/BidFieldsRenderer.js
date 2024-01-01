@@ -24,12 +24,7 @@ export default function BidFieldsRenderer(props) {
       {props.bid.map((item, index) => (
         <React.Fragment key={index}>
           {getButtonText(index)[0] === lastClicked && (
-            <FormModule
-              bid={props.bid}
-              setBid={props.setBid}
-              className='form-module'
-              lastClicked={lastClicked}
-            />
+            <FormModule className='form-module' lastClicked={lastClicked} />
           )}
         </React.Fragment>
       ))}
