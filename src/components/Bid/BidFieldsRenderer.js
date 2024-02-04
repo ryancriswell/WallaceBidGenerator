@@ -1,5 +1,6 @@
 import React from 'react';
 import FormModule from './FormModule';
+// @ts-ignore
 import BidFieldsNavigator from './BidFieldsNavigator';
 import { useState } from 'react';
 import useBid from '../../states/useBid';
