@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import { uploadData, downloadData } from 'aws-amplify/storage';
 
-export default function MaterialCosts(props) {
+export default function MaterialCosts() {
   const [open, setOpen] = useState(false);
   const [uploadSuccessful, setUploadSuccessful] = useState(false);
   const [formValues, setFormValues] = useState({});

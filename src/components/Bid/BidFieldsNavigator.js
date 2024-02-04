@@ -1,8 +1,10 @@
 import React from 'react';
 import Button from '@mui/material/Button';
-import useBid from '../states/useBid';
+import useBid from '../../states/useBid';
+
 // This component generates buttons based on the bid array and handles click events
 export default function BidFieldsNavigator(props) {
+  console.log("BidFieldsNavigator loaded")
   const { bid } = useBid();
   const createNavigatorButtons = () => {
     return bid.map((item, index) => (

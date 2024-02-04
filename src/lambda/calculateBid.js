@@ -1,6 +1,8 @@
 import { post } from 'aws-amplify/api';
 
 async function calculateBid(bid) {
+  console.log(bid);
+  console.log(JSON.stringify(bid));
   try {
     // Replace 'yourFunctionName' with the actual name of your Lambda function
     const lambdaResponse = post({

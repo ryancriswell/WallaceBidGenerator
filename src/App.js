@@ -1,5 +1,5 @@
 import Navbar from './components/Navbar';
-import BidFieldsRenderer from './components/BidFieldsRenderer';
+import BidFieldsRenderer from './components/Bid/BidFieldsRenderer';
 import Home from './components/Home';
 import MaterialCosts from './components/MaterialCosts';
 import { Routes, Route } from 'react-router-dom';

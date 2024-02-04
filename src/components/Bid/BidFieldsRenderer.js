@@ -2,9 +2,11 @@ import React from 'react';
 import FormModule from './FormModule';
 import BidFieldsNavigator from './BidFieldsNavigator';
 import { useState } from 'react';
+import useBid from '../../states/useBid';
 
-export default function BidFieldsRenderer(props) {
-  const getButtonText = (i) => Object.keys(props.bid[i]);
+export default function BidFieldsRenderer() {
+  const { bid } = useBid();
+  const getButtonText = (i) => Object.keys(bid[i]);
 
   const [lastClicked, setLastClicked] = useState(getButtonText(0)[0]);
 
@@ -17,11 +19,10 @@ export default function BidFieldsRenderer(props) {
       <h1>Create Bid</h1>
       <BidFieldsNavigator
         onClick={handleClick}
-        bid={props.bid}
         getButtonText={getButtonText}
       />
 
-      {props.bid.map((item, index) => (
+      {bid.map((item, index) => (
         <React.Fragment key={index}>
           {getButtonText(index)[0] === lastClicked && (
             <FormModule className='form-module' lastClicked={lastClicked} />
