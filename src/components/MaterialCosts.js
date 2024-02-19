@@ -7,13 +7,20 @@ import {
   Box,
   Snackbar,
   Alert,
+  Divider,
+  Dialog,
+  DialogActions,
+  DialogTitle,
+  DialogContent
 } from '@mui/material';
 import { uploadData, downloadData } from 'aws-amplify/storage';
+
 
 export default function MaterialCosts() {
   const [open, setOpen] = useState(false);
   const [uploadSuccessful, setUploadSuccessful] = useState(false);
   const [formValues, setFormValues] = useState({});
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
 
   const makeInput = (labelName) => (
     <Grid item xs={12} sm={6} md={4} lg={3} key={labelName}>
@@ -94,17 +101,17 @@ export default function MaterialCosts() {
   // Save material costs in s3
   const handleSubmit = async () => {
     try {
-      const result = await uploadData({
+      await uploadData({
         key: 'material_costs',
         data: JSON.stringify(formValues),
       }).result;
-      console.log('Key from Response: ', result.key);
       setUploadSuccessful(true);
     } catch (error) {
-      console.error('Error : ', error);
+      console.error('Error submitting material costs: ', error);
       setUploadSuccessful(false);
     }
     setOpen(true); // show success or failure message
+    setConfirmationOpen(false)
   };
 
   // Get current material_costs from s3 and set initial state on component mount
@@ -117,7 +124,7 @@ export default function MaterialCosts() {
         const jsonResult = JSON.parse(text);
         setFormValues(jsonResult);
       } catch (error) {
-        console.error('Error : ', error);
+        console.error('Error fetching material costs: ', error);
       }
     };
 
@@ -126,11 +133,9 @@ export default function MaterialCosts() {
 
   // close the snackbar / success alert
   const handleClose = (event, reason) => {
-    if (reason !== 'clickaway') {
-      return;
+    if (reason === 'timeout' || event?.type === 'click'){
+      setOpen(false);
     }
-
-    setOpen(false);
   };
 
   return (
@@ -138,6 +143,8 @@ export default function MaterialCosts() {
       <Typography variant='h4' gutterBottom>
         Material Costs
       </Typography>
+
+      <Divider sx={{marginBottom: 2}}/>
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -148,6 +155,8 @@ export default function MaterialCosts() {
         {foundationLabels.map((label) => makeInput(label))}
       </Grid>
 
+      <Divider sx={{marginBottom: 2}}/>
+
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
           <Typography variant='h6' gutterBottom>
@@ -156,6 +165,8 @@ export default function MaterialCosts() {
         </Grid>
         {framingLabels.map((label) => makeInput(label))}
       </Grid>
+
+      <Divider sx={{marginBottom: 2}}/>
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -166,6 +177,8 @@ export default function MaterialCosts() {
         {exteriorLabels.map((label) => makeInput(label))}
       </Grid>
 
+      <Divider sx={{marginBottom: 2}}/>
+
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
           <Typography variant='h6' gutterBottom>
@@ -174,6 +187,8 @@ export default function MaterialCosts() {
         </Grid>
         {insulationLabels.map((label) => makeInput(label))}
       </Grid>
+
+      <Divider sx={{marginBottom: 2}}/>
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -188,11 +203,26 @@ export default function MaterialCosts() {
         type='button'
         variant='contained'
         color='primary'
-        onClick={handleSubmit}
+        onClick={() => setConfirmationOpen(true)}
+        sx={{width: 150, height: 50}}
       >
         Submit
       </Button>
-      <Snackbar open={open} autoHideDuration={600} onClose={handleClose}>
+      <Dialog open={confirmationOpen}>
+            <DialogTitle>Confirm Submission</DialogTitle>
+            <DialogContent>
+            Are you sure you want to submit?
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={() => setConfirmationOpen(false)} color="primary">
+                    Cancel
+                </Button>
+                <Button onClick={handleSubmit} color="primary" autoFocus>
+                    Confirm
+                </Button>
+            </DialogActions>
+      </Dialog>
+      <Snackbar open={open} autoHideDuration={1000} onClose={handleClose}>
         {uploadSuccessful ? (
           <Alert
             onClose={handleClose}

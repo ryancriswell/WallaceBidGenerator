@@ -5,6 +5,14 @@ import { useState } from 'react';
 // from the input boxes as objects
 export default function useBid() {
   const [bid, setBid] = useState([
+    { 
+      'Customer Information': [
+        { 'Name': '' },
+        { 'Phone Number': '' },
+        { 'Email': '' },
+        { 'Address': '' },
+      ],
+    },
     {
       'Building Dimensions': [
         { 'Length': 0 },

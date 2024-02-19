@@ -11,7 +11,7 @@ export default function SignOutButton() {
       await signOut();
       setIsLoggedIn(false);
     } catch (error) {
-      console.error(error);
+      console.error("Error signing out user: ", error);
     }
     window.location.reload();
   };

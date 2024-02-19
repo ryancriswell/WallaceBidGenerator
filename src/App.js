@@ -5,12 +5,11 @@ import MaterialCosts from './components/MaterialCosts';
 import { Routes, Route } from 'react-router-dom';
 import SignIn from './components/Authentication/SignIn';
 import '@aws-amplify/ui-react/styles.css';
-import useBid from './states/useBid';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import BidHistory from './components/BidHistory';
 
 function App() {
-  const { bid, setBid } = useBid();
-  const { isLoggedIn, setIsLoggedIn } = useAuth();
+  const { isLoggedIn } = useAuth();
 
   return (
     <AuthProvider>
@@ -21,9 +20,11 @@ function App() {
             <Route path='/' element={<Home />} />
             <Route path='/material-costs' element={<MaterialCosts />} />
             <Route
-              path='/bid'
-              element={<BidFieldsRenderer bid={bid} setBid={setBid} />}
+              path='/new-bid'
+              element={<BidFieldsRenderer/>}
             />
+            <Route path='/bid-history' element={<BidHistory />} />
+
           </Routes>
         </>
       ) : (
