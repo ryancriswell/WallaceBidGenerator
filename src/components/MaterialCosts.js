@@ -32,7 +32,9 @@ export default function MaterialCosts() {
         type='number'
         name={labelName}
         value={formValues[labelName] || ''}
+        onWheel={(e) => e.target.blur()}
         inputProps={{
+          inputMode: 'decimal',
           step: '0.01', // Set the step to 0.01 to allow only up to 2 numbers past the decimal point
         }}
         onChange={(e) => {
@@ -92,7 +94,7 @@ export default function MaterialCosts() {
 
   // Append .00 decimal to represent currency format
   const handleBlur = (labelName, value) => {
-    if (!isNaN(value)) {
+    if (!Number.isNaN(value)) {
       const formattedValue = parseFloat(value).toFixed(2);
       setFormValues({ ...formValues, [labelName]: formattedValue });
     }
@@ -133,7 +135,7 @@ export default function MaterialCosts() {
 
   // close the snackbar / success alert
   const handleClose = (event, reason) => {
-    if (reason === 'timeout' || event?.type === 'click'){
+    if (reason === 'timeout' || event?.type === 'click') {
       setOpen(false);
     }
   };
@@ -144,7 +146,7 @@ export default function MaterialCosts() {
         Material Costs
       </Typography>
 
-      <Divider sx={{marginBottom: 2}}/>
+      <Divider sx={{ marginBottom: 2 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -155,7 +157,7 @@ export default function MaterialCosts() {
         {foundationLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Divider sx={{marginBottom: 2}}/>
+      <Divider sx={{ marginBottom: 2 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -166,7 +168,7 @@ export default function MaterialCosts() {
         {framingLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Divider sx={{marginBottom: 2}}/>
+      <Divider sx={{ marginBottom: 2 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -177,7 +179,7 @@ export default function MaterialCosts() {
         {exteriorLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Divider sx={{marginBottom: 2}}/>
+      <Divider sx={{ marginBottom: 2 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -188,7 +190,7 @@ export default function MaterialCosts() {
         {insulationLabels.map((label) => makeInput(label))}
       </Grid>
 
-      <Divider sx={{marginBottom: 2}}/>
+      <Divider sx={{ marginBottom: 2 }} />
 
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid item xs={12}>
@@ -204,23 +206,23 @@ export default function MaterialCosts() {
         variant='contained'
         color='primary'
         onClick={() => setConfirmationOpen(true)}
-        sx={{width: 150, height: 50}}
+        sx={{ width: 150, height: 50 }}
       >
         Submit
       </Button>
       <Dialog open={confirmationOpen}>
-            <DialogTitle>Confirm Submission</DialogTitle>
-            <DialogContent>
-            Are you sure you want to submit?
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={() => setConfirmationOpen(false)} color="primary">
-                    Cancel
-                </Button>
-                <Button onClick={handleSubmit} color="primary" autoFocus>
-                    Confirm
-                </Button>
-            </DialogActions>
+        <DialogTitle>Confirm Submission</DialogTitle>
+        <DialogContent>
+          Are you sure you want to submit?
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmationOpen(false)} color="primary">
+            Cancel
+          </Button>
+          <Button onClick={handleSubmit} color="primary" autoFocus>
+            Confirm
+          </Button>
+        </DialogActions>
       </Dialog>
       <Snackbar open={open} autoHideDuration={1000} onClose={handleClose}>
         {uploadSuccessful ? (

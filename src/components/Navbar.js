@@ -18,8 +18,8 @@ import { useAuth } from '../contexts/AuthContext';
 
 const pages = ['Material Costs', 'New Bid', 'Bid History', 'Customer Copy'];
 
-function convertPageToUrl(page){
-    return '/' + page.replace(' ', '-').toLowerCase()
+function convertPageToUrl(page) {
+  return `/${page.replace(' ', '-').toLowerCase()}`
 }
 
 // Copied from https://mui.com/material-ui/react-app-bar/#app-bar-with-responsive-menu
@@ -59,7 +59,7 @@ function ResponsiveAppBar() {
     <AppBar position="static">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
-            <ConstructionIcon/>
+          <ConstructionIcon />
           <Typography
             variant="h6"
             noWrap
@@ -88,7 +88,7 @@ function ResponsiveAppBar() {
               onClick={handleOpenNavMenu}
               color="inherit"
             >
-                <MenuIcon />
+              <MenuIcon />
             </IconButton>
             <Menu
               id="menu-appbar"
@@ -110,14 +110,14 @@ function ResponsiveAppBar() {
             >
               {pages.map((page) => (
                 <MenuItem key={page} onClick={handleCloseNavMenu}>
-                    <Link to={convertPageToUrl(page)} style={{ textDecoration: 'none', color: 'inherit' }}>
-                        <Typography textAlign="center">{page}</Typography>
-                    </Link>                
+                  <Link to={convertPageToUrl(page)} style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <Typography textAlign="center">{page}</Typography>
+                  </Link>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
-          
+
           <Typography
             variant="h5"
             noWrap

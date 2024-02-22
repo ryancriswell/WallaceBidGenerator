@@ -1,35 +1,62 @@
-import React from 'react';
 import FormModule from './FormModule';
-// @ts-ignore
 import BidFieldsNavigator from './BidFieldsNavigator';
 import { useState } from 'react';
-import useBid from '../../states/useBid';
+import { useBid } from '../../contexts/BidContext';
+import { Typography, Divider, Box } from '@mui/material'
 
 export default function BidFieldsRenderer() {
-  const { bid } = useBid();
-  const getButtonText = (i) => Object.keys(bid[i]);
+  const { bid, setCompletedSteps } = useBid();
+  const getKey = (i) => Object.keys(bid[i])[0];
 
-  const [lastClicked, setLastClicked] = useState(getButtonText(0)[0]);
+  const [lastClicked, setLastClicked] = useState(getKey(0));
 
-  const handleClick = (index) => {
-    setLastClicked(getButtonText(index)[0]);
+  function updateStepsCompleted() {
+    console.log(bid)
+    const completedSteps = bid.map((module, index) => {
+      const key = Object.keys(module)[0];
+      const isCompleted = module[key].every(module => {
+        const value = Object.values(module)[0]
+        return value !== "" && value !== 0 && value !== null;
+      })
+      return isCompleted ? index : -1
+    }).filter((index) => index > -1)
+
+    console.log('completedSteps', completedSteps)
+    setCompletedSteps(completedSteps)
+  }
+
+  function handleClick(index) {
+    updateStepsCompleted()
+    setLastClicked(getKey(index));
   };
 
+
   return (
-    <div>
-      <h1>Create Bid</h1>
+    <Box sx={{ p: 3 }}>
+      <Typography variant='h4' gutterBottom>
+        Create Bid
+      </Typography>
+
+      <Divider sx={{ marginBottom: 4 }} />
+
       <BidFieldsNavigator
-        onClick={handleClick}
-        getButtonText={getButtonText}
+        handleClick={handleClick}
+        lastClicked={lastClicked}
       />
 
       {bid.map((item, index) => (
-        <React.Fragment key={index}>
-          {getButtonText(index)[0] === lastClicked && (
-            <FormModule className='form-module' lastClicked={lastClicked} />
-          )}
-        </React.Fragment>
+        // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+        <div key={index}>
+          {getKey(index) === lastClicked &&
+            <>
+              <Typography variant="h5" gutterBottom>
+                {lastClicked}
+              </Typography>
+              <FormModule className='form-module' lastClicked={lastClicked} />
+            </>
+          }
+        </div>
       ))}
-    </div>
+    </Box>
   );
 }
