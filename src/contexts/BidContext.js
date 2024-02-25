@@ -107,6 +107,11 @@ export const defaultBidState = [
       { 'Clean Up: Number of Days': 0 },
     ],
   },
+  {
+    Notes: [
+      { Notes: '' }
+    ]
+  }
 ]
 
 

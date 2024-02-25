@@ -3,7 +3,7 @@ import { Button } from '@aws-amplify/ui-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 export default function SignOutButton() {
-  const { isLoggedIn, setIsLoggedIn } = useAuth();
+  const { setIsLoggedIn } = useAuth();
 
   const handleSignOut = async (e) => {
     e.preventDefault();

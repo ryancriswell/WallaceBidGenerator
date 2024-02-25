@@ -8,32 +8,43 @@ import '@aws-amplify/ui-react/styles.css';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import BidHistory from './components/BidHistory';
 import { BidProvider } from './contexts/BidContext';
+import { BidSummary } from './components/BidSummary';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+
 
 function App() {
   const { isLoggedIn } = useAuth();
 
+  const theme = createTheme({
+    palette: {
+      primary: { main: "#cb252e" },
+    }
+  });
+
 
   return (
     <AuthProvider>
-      <BidProvider>
-        {isLoggedIn ? (
-          <>
-            <Navbar />
-            <Routes>
-              <Route path='/' element={<Home />} />
-              <Route path='/material-costs' element={<MaterialCosts />} />
-              <Route
-                path='/new-bid'
-                element={<BidFieldsRenderer />}
-              />
-              <Route path='/bid-history' element={<BidHistory />} />
-
-            </Routes>
-          </>
-        ) : (
-          <SignIn />
-        )}
-      </BidProvider>
+      <ThemeProvider theme={theme}>
+        <BidProvider>
+          {isLoggedIn ? (
+            <>
+              <Navbar />
+              <Routes>
+                <Route path='/' element={<Home />} />
+                <Route path='/material-costs' element={<MaterialCosts />} />
+                <Route
+                  path='/new-bid'
+                  element={<BidFieldsRenderer />}
+                />
+                <Route path='/bid-history' element={<BidHistory />} />
+                <Route path='/bid-summary' element={<BidSummary />} />
+              </Routes>
+            </>
+          ) : (
+            <SignIn />
+          )}
+        </BidProvider>
+      </ThemeProvider>
     </AuthProvider>
   );
 }

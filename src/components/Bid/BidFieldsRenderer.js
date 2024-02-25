@@ -1,6 +1,6 @@
 import FormModule from './FormModule';
 import BidFieldsNavigator from './BidFieldsNavigator';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useBid } from '../../contexts/BidContext';
 import { Typography, Divider, Box } from '@mui/material'
 
@@ -10,8 +10,11 @@ export default function BidFieldsRenderer() {
 
   const [lastClicked, setLastClicked] = useState(getKey(0));
 
+  useEffect(() => {
+    updateStepsCompleted();
+  }, [])
+
   function updateStepsCompleted() {
-    console.log(bid)
     const completedSteps = bid.map((module, index) => {
       const key = Object.keys(module)[0];
       const isCompleted = module[key].every(module => {
@@ -20,8 +23,6 @@ export default function BidFieldsRenderer() {
       })
       return isCompleted ? index : -1
     }).filter((index) => index > -1)
-
-    console.log('completedSteps', completedSteps)
     setCompletedSteps(completedSteps)
   }
 
@@ -49,7 +50,7 @@ export default function BidFieldsRenderer() {
         <div key={index}>
           {getKey(index) === lastClicked &&
             <>
-              <Typography variant="h5" gutterBottom>
+              <Typography variant="h5" gutterBottom sx={{ paddingBottom: 2 }}>
                 {lastClicked}
               </Typography>
               <FormModule className='form-module' lastClicked={lastClicked} />

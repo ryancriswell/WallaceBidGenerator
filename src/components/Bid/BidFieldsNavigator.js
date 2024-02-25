@@ -9,14 +9,13 @@ export default function BidFieldsNavigator({ lastClicked, handleClick }) {
 
   function getHoverColor(index) {
     if (completedSteps.includes(index)) return "darkgreen"
-    if (activeStep === index) return "blue"
+    if (activeStep === index) return 'primary.dark'
     return "gray"
   }
 
   function getColor(index) {
-    console.log(index, completedSteps)
-    if (completedSteps.includes(index)) return "green"
     if (activeStep === index) return ""
+    if (completedSteps.includes(index)) return "green"
     return "lightgray"
   }
   return (
